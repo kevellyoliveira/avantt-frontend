@@ -18,9 +18,13 @@ COPY . .
 
 # Build-time args to allow injecting Vite env variables at build time
 ARG VITE_API_URL
-ARG VITE_USE_MOCK
+ARG VITE_USE_MOCK=false
+ARG VITE_INSTANCE_NAME
+ARG VITE_INSTANCE_COLOR
 ENV VITE_API_URL=${VITE_API_URL}
 ENV VITE_USE_MOCK=${VITE_USE_MOCK}
+ENV VITE_INSTANCE_NAME=${VITE_INSTANCE_NAME}
+ENV VITE_INSTANCE_COLOR=${VITE_INSTANCE_COLOR}
 
 # Build the production assets (Vite outputs to /app/dist)
 RUN pnpm build
